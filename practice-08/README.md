@@ -182,95 +182,29 @@ curl.exe http://localhost:8080/health
 
 ## 6. Проверка CRUD-операций
 
-### 6.1. Создание заметки — POST
+### 7.1. Создание заметки — POST
 
-```powershell
-$body = '{"title":"First note","content":"Hello Mongo!"}'
+![Создание заметки](screenshots/image-1.png)
 
-Invoke-RestMethod `
-    -Uri "http://localhost:8080/api/v1/notes" `
-    -Method POST `
-    -ContentType "application/json" `
-    -Body $body
-```
+### 7.2. Получение списка — GET
 
-Ожидаемый HTTP-статус: `201 Created`.
+![Получение списка заметок](screenshots/image-2.png)
 
-![Создание заметки](screenshots/image.png)
+### 7.3. Поиск и пагинация
 
-### 6.2. Получение списка — GET
+![Поиск и пагинация](screenshots/image-3.png)
 
-```powershell
-Invoke-RestMethod "http://localhost:8080/api/v1/notes"
-```
+### 7.4. Получение заметки по ID
 
-Ожидаемый HTTP-статус: `200 OK`.
+![Получение заметки по ID](screenshots/image-4.png)
 
-![Получение списка](screenshots/image-1.png)
+### 7.5. Частичное обновление — PATCH
 
-### 6.3. Поиск и пагинация
+![Обновление заметки](screenshots/image-5.png)
 
-```powershell
-Invoke-RestMethod "http://localhost:8080/api/v1/notes?limit=5&skip=0&q=first"
-```
+### 7.6. Удаление — DELETE
 
-Параметр `q` задаёт поиск по заголовку без учёта регистра.
-
-![Поиск заметок](screenshots/image-2.png)
-
-### 6.4. Получение заметки по ID
-
-```powershell
-Invoke-RestMethod "http://localhost:8080/api/v1/notes/OBJECT_ID"
-```
-
-Вместо `OBJECT_ID` необходимо указать идентификатор существующей заметки.
-
-![Получение по ID](screenshots/image-3.png)
-
-### 6.5. Частичное обновление — PATCH
-
-```powershell
-$body = '{"content":"Updated content"}'
-
-Invoke-RestMethod `
-    -Uri "http://localhost:8080/api/v1/notes/OBJECT_ID" `
-    -Method PATCH `
-    -ContentType "application/json" `
-    -Body $body
-```
-
-Изменяется только переданное поле `content`.
-
-Ожидаемый HTTP-статус: `200 OK`.
-
-![Обновление заметки](screenshots/image-4.png)
-
-### 6.6. Удаление — DELETE
-
-```powershell
-Invoke-RestMethod `
-    -Uri "http://localhost:8080/api/v1/notes/OBJECT_ID" `
-    -Method DELETE
-```
-
-При успешном удалении возвращается `204 No Content`.
-
-![Удаление заметки](screenshots/image-5.png)
-
-### 6.7. Проверка обработки ошибок
-
-При попытке получить удалённую заметку сервер возвращает:
-
-```json
-{"error":"not_found"}
-```
-
-HTTP-статус: `404 Not Found`.
-
-Повторное создание заметки с уже существующим заголовком приводит к ошибке `409 Conflict`.
-
-![Обработка ошибок](screenshots/image-6.png)
+![Удаление заметки и проверка результата](screenshots/image-6.png)
 
 ## 7. Дополнительное задание: TTL-индекс
 
@@ -348,20 +282,4 @@ go build ./cmd/api
 **5. Зачем нужен `context.WithTimeout()`?**
 
 Он ограничивает длительность операции с базой данных. Если время истекло, контекст отменяется, и операция возвращает ошибку, что позволяет приложению не ожидать ответа бесконечно.
-
-## 10. Примеры запросов 
-
-![alt text](screenshots/image.png)
-
-![alt text](screenshots/image-1.png)
-
-![alt text](screenshots/image-2.png)
-
-![alt text](screenshots/image-3.png)
-
-![alt text](screenshots/image-4.png)
-
-![alt text](screenshots/image-5.png)
-
-![alt text](screenshots/image-6.png)
 
