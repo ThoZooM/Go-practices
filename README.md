@@ -9,3 +9,4 @@
 | 2 | Структура Go-проекта | [Практика №2](practice-02/) |
 | 3 | HTTP-сервер на Go. Обработка GET/POST-запросов | [Практика №3](practice-03/) |
 | 4 | Маршрутизация с chi. CRUD-сервис ToDo | [Практика №4](./practice-04/) |
+| 5 | Подключение к PostgreSQL через database/sql. INSERT и SELECT | [Практика №5](./practice-05/) |
